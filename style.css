@@ -1,0 +1,220 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+body{
+    /* background-image: url(images/abstract-blue-and-purple-arrow-glowing-with-lighting-and-line-grid-on-blue-background-vector.jpg); */
+    color: whitesmoke;
+    background-image: url(images/bg.jpeg);
+}
+h1,h2,h3,h4,p{
+    background: linear-gradient(to bottom,aquamarine,white);
+    color: transparent;
+    background-clip: text;
+}
+svg{
+    fill: white;
+}
+.start{
+    margin-top: 100px;
+}
+.intro{
+    text-align: center;
+    margin: 15px;
+
+}
+.quiz-options{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    margin-top: 30px;
+}
+.opt{
+    display: flex;
+    flex-direction: column;
+    min-width: 400px;
+    padding: 10px;
+    justify-content: center;
+}
+.gk{
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    align-items: center;
+    font-size: 1.5rem;
+}
+.btn{
+    padding: 7px;
+    font-size: 1rem;
+    border-radius: 5px;
+    border: none;
+    background: linear-gradient(to bottom,aquamarine,white);
+}
+
+button{
+    cursor: pointer;
+}
+@media screen and (max-width:400px){
+    .opt{
+        min-width: 0px;
+        column-gap: 20px;
+    }
+    .gk{
+        column-gap: 20px;
+    }
+}
+@media screen and (max-width:300px) {
+    .gk{
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        row-gap: 10px;
+        font-size: 1.2rem;
+        text-align: center;
+    }
+    .gk div{
+        min-width: 170px;
+    }
+}
+@media screen and (max-width:220px){
+    .gk div{
+        min-width: 0px;
+    }
+    .intro{
+        text-align: center;
+        font-size: 1.2rem;
+    }
+}
+/* Answerss */
+
+.answers{
+    display: none;
+    padding: 10px;
+    margin: 8px;
+}
+.score{
+    display: flex;
+    justify-content: space-between;
+    margin-left: 20px;
+    margin-right: 20px;
+    align-items: center;
+}
+.score-card{
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+.q{
+    margin-top: 8px;
+}
+#question{
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+.no{
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+
+.simple{
+    font-weight: bold;
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+}
+.option{
+    margin-top: 12px;
+    padding: 12px;
+    cursor: pointer;    
+    border-radius: 50px;
+    border: none;
+    font-size: 1.2rem;
+}
+.next-btn{
+    text-align: center;
+    margin-top: 15px;
+    border: 5px;
+
+}
+#next{
+    padding: 10px;
+    font-size: 1.2rem;
+    width: 130px;
+    border-radius: 5px;
+    border: none;
+    background: linear-gradient(to bottom,aquamarine,white);
+}
+#out-score{
+    display: flex;
+    margin: 20px;
+    justify-content: center;
+    align-items: end;
+    height: 60dvh;
+    display: none;
+}
+.score-div{
+    display: none;
+    background: linear-gradient(to right,aqua,lightgreen);
+    color: black;
+    max-width: 400px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.answers-div{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    height: 200px;
+    font-size: 2rem;
+    max-width: 400px;
+}
+.correct-btn{
+    margin-top: 15px;
+}
+#correct-button{
+    font-size: 1.3rem;
+    padding: 10px;
+    width: 150px;
+    border-radius: 5px;
+    border: none;
+   /* background: linear-gradient(to right,aqua,lightgreen); */
+   background-color: aquamarine;
+    color: black;
+}
+.ans-intro{
+    display: flex;
+    justify-content: space-between;
+    margin-right: 20px;
+    align-items: center;
+}
+#cancel{
+    cursor: pointer;
+}
+.pop{
+    font-size: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    row-gap: 10px;
+    transition: all 0.5s;
+    display: none;
+}
+.pop button{
+    font-size: 1.3rem;
+    margin-left: 10px;
+    margin-right: 10px;
+    padding: 9px;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+.blur{
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}

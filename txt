@@ -1,0 +1,124 @@
+Plan flow step by step
+
+(a) Start quiz
+
+(b) Load question
+
+(c) Select answer
+
+(d) Enable Next
+
+(e) If last → Submit
+
+(f) Show score
+
+❌ Mistakes in Your Code
+1. Stacking multiple event listeners
+
+Example from your code:
+
+options.forEach((e)=>{
+  next.addEventListener("click", nxt)   // ❌ adds again and again
+  e.removeEventListener("click",handle_color)
+})
+
+
+Every time you clicked an option, a new nxt listener was added.
+
+So when you pressed Next, it ran multiple times → skipping questions / breaking flow.
+
+2. Resetting ques = 0 at the last question
+if (ques == quiz[0].questions.length - 1) {
+  ques = 0   // ❌ resets to first question
+}
+
+
+This made your quiz “restart” instead of ending.
+
+3. Two different answer handlers (handle_color and next_color)
+
+First question used handle_color.
+
+Later questions used next_color.
+
+Both did almost the same job, but duplicated logic → harder to debug, inconsistent.
+
+4. Next button enabled logic
+
+You sometimes disabled next, sometimes enabled, but not consistently.
+
+In some cases, “Submit” button was clickable before answering the last question.
+
+5. Listeners inside loops
+
+You added and removed listeners inside loops (forEach), which often caused multiple bindings and unexpected behavior.
+
+✅ What I Changed
+
+Replaced addEventListener with .onclick for next button
+
+next.onclick = nxt; // replaces instead of stacking
+
+
+→ Now only one active listener at a time.
+
+Removed duplicate next_color function
+
+Now handle_color handles all questions consistently.
+
+Removed ques = 0 reset
+
+if (ques >= quiz[array].questions.length - 1) {
+  next.textContent = "Submit";
+  next.onclick = sbt;
+}
+
+
+→ Ends quiz properly, shows score screen.
+
+Created loadOptions() helper
+
+function loadOptions() {
+  options.forEach((optEl, i) => {
+    optEl.textContent = quiz[array].questions[ques].options[i];
+    optEl.style.backgroundColor = "white";
+    optEl.onclick = handle_color;
+  });
+}
+
+
+→ Centralizes option setup, avoids code repetition.
+
+Cleaner state management
+
+Track only array (topic index) and ques (question index).
+
+Score tracked separately with crct_count.
+
+UI reset handled in one place.
+
+🌱 Where You Can Improve
+
+Avoid stacking listeners
+
+If you only need one handler at a time, use .onclick = fn instead of .addEventListener.
+
+Use .removeEventListener only if you must dynamically attach/detach.
+
+Don’t duplicate logic
+
+You had handle_color and next_color doing the same job.
+
+DRY principle: Don’t Repeat Yourself → make one function handle it.
+
+Keep state separate from UI
+
+You sometimes mixed quiz logic (ques, array) with UI resets (like resetting button states).
+
+Better: keep ques, array, score in JS variables → update UI separately.
+
+Consistent button state handling
+
+Always disable Next until an answer is clicked.
+
+Only enable when conditions are correct.

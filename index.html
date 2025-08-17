@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="start" id="start">
+      <h1 class="intro">Welcome to the Quiz! Test your knowledge and see how far you can go.</h1>
+      <div class="quiz-options">
+       <h2 class="intro">Choose your quiz topic below and get started on your challenge!</h2>
+       <div class="opt">
+       <div class="gk">
+        <div>General Knowledge</div>
+         <button onclick="handle()" class="btn">Start Quiz</button>
+        </div>
+       <div class="gk">
+        <div>Science & Technology  </div>
+        <button class="btn">Start Quiz</button>
+       </div>
+       <div class="gk">
+        <div>Sports</div>
+        <button class="btn">Start Quiz</button>
+       </div>
+       <div class="gk">
+        <div>Entertainment</div>
+        <button class="btn">Start Quiz</button>
+      </div>
+       </div>
+      </div>
+    </div>
+    <div class="answers" id="ans">
+        <div class="ans-intro">
+        <h3 class="simple" id="simple">Quiz</h3>
+        <div class="cancel">
+        <div id="cancel"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg></div>
+        </div>
+        </div>
+        <div class="pop" id="pop">
+           <div>Do you really want to quit from the quiz</div>
+            <div>
+                <button onclick="yes()"     class="btn">Yes</button>
+                <button onclick="No()"     class="btn">No</button>
+            </div> 
+        </div>
+         <hr>
+         <div class="score">
+        <div class="q"> <span id="no" class="no"></span><span class="no">.</span><span id="question">Question Here</span></div>
+        <div class="score-card">
+            <span id="attend"></span>
+            <span>/</span>
+            <span id="total"></span>
+        </div>
+        </div>
+        <div class="options">
+            <div id="opt1" class="option">Option-1</div>
+            <div id="opt2" class="option">Option-2</div>
+            <div id="opt3" class="option">Option-3</div>
+            <div id="opt4" class="option">Option-4</div>
+        </div>
+        <div class="next-btn"> <button id="next">Next</button> </div>
+    </div>
+    <div id="out-score">
+        <div class="score-div" id="score-div">
+        <h3 class="simple">Simple Quiz</h3>
+        <hr>
+        <div class="answers-div">
+        <div class="answer-text">
+        <span>You Scored</span>
+        <span id="correct-count">0</span>
+        <span id="correct-text">Out of</span>
+        <span id="correct-total">0</span>
+        <span id="correct-symbol">!</span>
+        </div>
+        <div class="correct-btn"><button id="correct-button">Play Again</button></div>
+        </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
